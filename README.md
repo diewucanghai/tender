@@ -15,6 +15,9 @@ JeecgBoot 免费开源的 AI 低代码平台
 [![](https://img.shields.io/badge/开源免费-可商用-success.svg)](https://github.com/jeecgboot/JeecgBoot/blob/master/LICENSE)
 [![Skills](https://img.shields.io/badge/AI%20Skills-自然语言编程-ff4d4f.svg)](https://jeecg.com/skills)
 
+> [!TIP]
+> **🚀 新品推荐：[Prompt2App](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme) —— 说一句话，AI 帮你生成完整应用。** 不用写代码，在线生成、即刻可用，[立即免费体验 →](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme)
+
 > **JeecgBoot 是一款免费开源的 AI 低代码平台（Apache-2.0 协议，个人和企业均可免费商用），也是 AI 时代构建复杂业务系统的开源基座。**
 > 权限、多租户、数据权限、工作流、报表、大屏、AI 知识库等企业级通用能力已经内置并经过大量项目验证；AI 只需要通过 Skills 配置或生成「业务差异部分」，一句话就能得到一个可运行、可维护、可二次开发的业务系统。
 
@@ -675,4 +678,16 @@ JeecgBoot 基于 [Apache License 2.0](./LICENSE) 开源协议发布，在使用�
    在遵守 Apache License 2.0 的前提下，我们真诚恳请基于本软件的衍生作品避免直接复刻、冒充 JeecgBoot 官方版本，或以与 JeecgBoot 高度相似的名称/品牌对外发布。
 
 凡下载、复制、安装或以任何方式使用本软件的行为，即视为已阅读、理解并同意上述免责声明。
+
+本地启动步骤：
+1. 准备 MySQL 和 Redis。 在 MySQL 新建空库 jeecg-boot，导入 jeecg-boot/db/jeecgboot-mysql-5.7.sql。然后修改 jeecg-boot/jeecg-module-system/jeecg-system-start/src/main/resources/application-dev.yml：数据库连接在 第 147
+   行附近，Redis 在 第 157 行附近，改成你本机实际的地址、端口和账号密码。
+2. 启动redis：D:\workSoft\redisservice\redis-server.exe D:\workSoft\redisservice\redis.windows.conf
+3. 启动mysql： 
+4. 启动后端。 用 IDEA 以 Maven 项目打开 jeecg-boot/pom.xml，项目 JDK 选 17，等 Maven 同步完成后，运行 jeecg-system-start 下的 org.jeecg.JeecgSystemApplication。打开 http://localhost:8080/jeecg-boot/doc.html 验证。 
+5. 启动前端。 准备 Node.js 22.12+ 和 pnpm 10+，从仓库根目录执行：
+   cd jeecgboot-vue3
+   pnpm install
+   pnpm dev
+   打开 http://localhost:3100，仓库 README 给出的初始账号是 admin / 123456，仅用于本地开发。
 
