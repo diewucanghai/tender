@@ -1,0 +1,6 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><parent><groupId>org.jeecgframework.boot3</groupId><artifactId>jeecg-boot-module</artifactId><version>3.9.6</version></parent><artifactId>jeecg-module-expert</artifactId><dependencies>
+<dependency><groupId>org.jeecgframework.boot3</groupId><artifactId>jeecg-boot-base-core</artifactId></dependency>
+<dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><version>2.4.240</version><scope>test</scope></dependency>
+<dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+<dependency><groupId>org.springframework</groupId><artifactId>spring-test</artifactId><scope>test</scope></dependency>
+</dependencies></project>

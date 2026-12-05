@@ -1,0 +1,8 @@
+CREATE TABLE tender_biz_master (id VARCHAR(36) PRIMARY KEY, kind VARCHAR(16) NOT NULL, code VARCHAR(120) NOT NULL, rev BIGINT NOT NULL, body LONGTEXT NOT NULL, UNIQUE(kind,code));
+CREATE TABLE tender_biz_seq (id INT PRIMARY KEY, val BIGINT NOT NULL);
+INSERT INTO tender_biz_seq(id,val) VALUES(1,0);
+CREATE TABLE tender_biz_project (id VARCHAR(36) PRIMARY KEY, project_no VARCHAR(64) NOT NULL, purchase INT NOT NULL, manager VARCHAR(100) NOT NULL, rev BIGINT NOT NULL, body LONGTEXT NOT NULL, UNIQUE(project_no,purchase), INDEX ix_biz_manager(manager));
+CREATE TABLE tender_biz_material (id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, node_no INT NOT NULL, slot_name VARCHAR(80) NOT NULL, filename VARCHAR(160) NOT NULL, version_no INT NOT NULL, digest VARCHAR(64) NOT NULL, content MEDIUMBLOB NOT NULL, author VARCHAR(100) NOT NULL, formed TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), UNIQUE(project_id,slot_name,version_no), FOREIGN KEY(project_id) REFERENCES tender_biz_project(id));
+CREATE TABLE tender_biz_log (id VARCHAR(36) PRIMARY KEY, entity_id VARCHAR(64) NOT NULL, actor VARCHAR(100) NOT NULL, action_name VARCHAR(32) NOT NULL, detail VARCHAR(800) NOT NULL, formed TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), INDEX ix_biz_log_entity(entity_id));
+CREATE TABLE tender_biz_favorite (id VARCHAR(36) PRIMARY KEY, actor VARCHAR(100) NOT NULL, label VARCHAR(100) NOT NULL, body LONGTEXT NOT NULL, UNIQUE(actor,label));
+CREATE TABLE tender_biz_evaluation (id VARCHAR(36) PRIMARY KEY, owner_id VARCHAR(36) NOT NULL, actor VARCHAR(100) NOT NULL, note VARCHAR(1000) NOT NULL, formed TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3));

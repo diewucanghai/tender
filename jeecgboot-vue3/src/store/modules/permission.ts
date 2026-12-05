@@ -268,6 +268,12 @@ export const usePermissionStore = defineStore('app-permission', {
           routeList = transformObjToRoute(routeList);
 
           // 构建后台路由菜单
+          // Local-only tender prototype: keep mock routes out of production permissions.
+          if (import.meta.env.DEV) {
+            const { expertRoute } = await import('../../router/routes/expertMock');
+            const { businessRoute } = await import('../../router/routes/businessMock');
+            routeList.push(businessRoute, expertRoute);
+          }
           const backMenuList = transformRouteToMenu(routeList);
           this.setBackMenuList(backMenuList);
 

@@ -18,7 +18,13 @@
             <artifactId>jeecg-system-biz</artifactId>
             <version>${jeecgboot.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.jeecgframework.boot3</groupId>
+            <artifactId>jeecg-module-expert</artifactId>
+            <version>${jeecgboot.version}</version>
+        </dependency>
         <!-- DEMO 示例模块 -->
+        <dependency><groupId>org.jeecgframework.boot3</groupId><artifactId>jeecg-module-business</artifactId><version>${jeecgboot.version}</version></dependency>
         <dependency>
             <groupId>org.jeecgframework.boot3</groupId>
             <artifactId>jeecg-module-demo</artifactId>
